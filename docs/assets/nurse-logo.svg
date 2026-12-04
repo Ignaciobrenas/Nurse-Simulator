@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500" role="img" aria-label="Nurse Simulator Official Logo">
+  <circle cx="250" cy="250" r="230" fill="#FFFFFF" stroke="#114F4E" stroke-width="15.5"/>
+  <g stroke="#114F4E" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tail -->
+    <path d="M356 377 C392 364, 421 341, 428 322 C431 313, 417 313, 391 323 Z" fill="#F4FDFA" stroke-width="10"/>
+
+    <!-- Mint Feet -->
+    <path d="M156 383 C136 392, 127 406, 133 414 C140 422, 166 416, 188 404 Z" fill="#60D3A8" stroke-width="10"/>
+    <path d="M312 396 C326 415, 344 428, 355 423 C364 418, 358 396, 344 379 Z" fill="#60D3A8" stroke-width="10"/>
+
+    <!-- Left Ear Tufts -->
+    <path d="M178 133 C148 128, 112 122, 95 129 C87 133, 96 147, 118 151 C138 154, 158 150, 174 145 Z" fill="#F4FDFA" stroke="none"/>
+    <path d="M135 126 C114 123, 99 125, 95 129 C87 133, 96 147, 118 151 C123 152, 127 152, 131 152 Q130 139, 135 126 Z" fill="#60D3A8" stroke="none"/>
+    <path d="M178 133 C148 128, 112 122, 95 129 C87 133, 96 147, 118 151 C138 154, 158 150, 174 145" fill="none" stroke-width="10"/>
+
+    <path d="M162 148 C124 148, 82 150, 67 159 C60 165, 73 178, 99 178 C122 178, 144 170, 159 162 Z" fill="#F4FDFA" stroke="none"/>
+    <path d="M116 149 C88 150, 72 154, 67 159 C60 165, 73 178, 99 178 C105 178, 111 177, 116 176 Q113 162, 116 149 Z" fill="#60D3A8" stroke="none"/>
+    <path d="M162 148 C124 148, 82 150, 67 159 C60 165, 73 178, 99 178 C122 178, 144 170, 159 162" fill="none" stroke-width="10"/>
+
+    <path d="M148 167 C116 173, 83 181, 75 191 C69 199, 86 208, 112 204 C130 201, 142 192, 148 184 Z" fill="#F4FDFA" stroke="none"/>
+    <path d="M115 175 C91 180, 79 186, 75 191 C69 199, 86 208, 112 204 C118 203, 123 201, 127 199 Q119 188, 115 175 Z" fill="#60D3A8" stroke="none"/>
+    <path d="M148 167 C116 173, 83 181, 75 191 C69 199, 86 208, 112 204 C130 201, 142 192, 148 184" fill="none" stroke-width="10"/>
+
+    <!-- Plump Egg Body + Seamless Right Tufts Base -->
+    <path d="M252 100
+             C184 100, 106 168, 106 286
+             C106 368, 164 414, 250 414
+             C338 414, 397 360, 397 278
+             C397 266, 396 255, 394 246
+             C404 247, 412 245, 410 239
+             C407 232, 392 222, 376 215
+             C404 221, 434 220, 439 211
+             C443 203, 420 194, 392 187
+             C418 189, 439 183, 437 173
+             C435 165, 392 165, 353 151
+             C334 124, 294 100, 252 100 Z" fill="#F4FDFA" stroke="none"/>
+
+    <!-- Right Ear-Tufts Mint Tips -->
+    <path d="M390 161 C414 165, 435 167, 437 173 C439 183, 416 189, 386 186 Q390 174, 390 161 Z" fill="#60D3A8" stroke="none"/>
+    <path d="M386 186 C416 194, 443 203, 439 211 C434 220, 402 221, 372 214 Q380 200, 386 186 Z" fill="#60D3A8" stroke="none"/>
+    <path d="M372 214 C392 222, 407 232, 410 239 C413 246, 396 249, 360 227 Q367 221, 372 214 Z" fill="#60D3A8" stroke="none"/>
+
+    <!-- Body & Right Tufts Crisp Strokes -->
+    <path d="M353 151 C334 124, 294 100, 252 100 C184 100, 106 168, 106 286 C106 368, 164 414, 250 414 C338 414, 397 360, 397 278 C397 266, 396 256, 394 246" fill="none" stroke-width="10"/>
+    <path d="M353 151 C392 165, 435 165, 437 173 C439 183, 414 190, 384 186" fill="none" stroke-width="10"/>
+    <path d="M335 167 C374 186, 443 199, 439 211 C434 221, 398 221, 368 212" fill="none" stroke-width="10"/>
+    <path d="M320 185 C348 218, 398 254, 410 240 C414 234, 394 222, 370 213" fill="none" stroke-width="10"/>
+
+    <!-- Nurse Cap with Medical Cross -->
+    <path d="M201 70 C232 50, 286 53, 314 78 L299 116 C272 100, 236 98, 209 109 Z" fill="#60D3A8" stroke-width="10"/>
+    <g stroke-width="9.5">
+      <line x1="254" y1="69" x2="252" y2="90"/>
+      <line x1="242" y1="79" x2="264" y2="80"/>
+    </g>
+    
+    <ellipse cx="205" cy="149" rx="6.2" ry="11.2" transform="rotate(8 205 149)" fill="#114F4E" stroke="none"/>
+    <ellipse cx="258" cy="154" rx="6.0" ry="11.0" transform="rotate(6 258 154)" fill="#114F4E" stroke="none"/>
+    <path d="M209 174 C220 185, 236 186, 246 177" fill="none" stroke-width="8.5"/>
+    
+    <ellipse cx="200" cy="308" rx="45" ry="58" fill="#FFFFFF" stroke-width="10"/>
+    <path d="M148 317 C176 334, 224 334, 253 319 C255 358, 231 385, 200 385 C169 385, 145 357, 148 317 Z" fill="#60D3A8" stroke-width="10"/>
+    
+    <path d="M160 241 C166 256, 174 268, 172 278 C170 288, 148 286, 131 261" fill="#F4FDFA" stroke-width="10"/>
+    <path d="M259 250 C248 264, 228 275, 228 284 C228 294, 256 295, 279 281" fill="#F4FDFA" stroke-width="10"/>
+  </g>
+</svg>

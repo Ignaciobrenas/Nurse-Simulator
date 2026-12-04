@@ -1,6 +1,8 @@
 ﻿<div align="center">
 
-# Nurse Simulator
+<img src="docs/assets/nurse-logo-stacked.svg" alt="NurseSimulator Official Brand Logo" width="270" />
+
+# Nurse Simulator — Backend API
 
 [![Symfony](https://img.shields.io/badge/Symfony-7.4-000000?style=for-the-badge&logo=symfony&logoColor=white)](https://symfony.com/)
 [![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
@@ -19,7 +21,7 @@
   M0616 — Proyecto Intermodular | 2º Desarrollo de Aplicaciones Web (DAW)
 </p>
 
-[Documentación Completa (ES)](docs/general/DOCUMENTACION_ES.md) • [Full Documentation (EN)](docs/general/DOCUMENTATION_EN.md) • [Colección Postman](docs/postman/nurse-api.postman_collection.json)
+[Documentación Completa (ES)](docs/general/DOCUMENTACION_ES.md) • [Full Documentation (EN)](docs/general/DOCUMENTATION_EN.md) • [Identidad Visual (DESIGN.md)](DESIGN.md) • [Guía de Agentes (AGENTS.md)](AGENTS.md) • [Colección Postman](docs/postman/nurse-api.postman_collection.json)
 
 ---
 
