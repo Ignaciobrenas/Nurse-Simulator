@@ -25,12 +25,23 @@ class NurseControllerTest extends TestCase
         return $controller;
     }
 
-    private function nurse(string $name = 'Ana', string $email = 'ana@test.com', string $password = 'secret-hash'): Nurse
-    {
-        return (new Nurse())
+    private function nurse(
+        string $name = 'Ana',
+        string $email = 'ana@test.com',
+        string $password = 'secret-hash',
+        ?int $id = null
+    ): Nurse {
+        $nurse = (new Nurse())
             ->setName($name)
             ->setEmail($email)
             ->setPassword($password);
+
+        if ($id !== null) {
+            $ref = new \ReflectionProperty(Nurse::class, 'id');
+            $ref->setValue($nurse, $id);
+        }
+
+        return $nurse;
     }
 
     private function buildEntityManager(
@@ -92,10 +103,10 @@ class NurseControllerTest extends TestCase
     // GET /nurse/index (getAll)
     // ==========================================
 
-    public function testGetAll_Returns200WithArrayOfNurses(): void
+    public function testGetAll_Returns200WithArrayOfNursesWithoutPassword(): void
     {
-        $nurse1 = $this->nurse('Ana', 'ana@test.com');
-        $nurse2 = $this->nurse('Carlos', 'carlos@test.com');
+        $nurse1 = $this->nurse('Ana', 'ana@test.com', 'hash1', 1);
+        $nurse2 = $this->nurse('Carlos', 'carlos@test.com', 'hash2', 2);
 
         $repo = $this->createMock(NurseRepository::class);
         $repo->expects($this->once())
@@ -107,8 +118,14 @@ class NurseControllerTest extends TestCase
 
         $this->assertSame(200, $response->getStatusCode());
         $this->assertCount(2, $body);
+        $this->assertSame(1, $body[0]['id']);
         $this->assertSame('Ana', $body[0]['name']);
+        $this->assertSame('ana@test.com', $body[0]['email']);
+        $this->assertArrayNotHasKey('password', $body[0]);
+        $this->assertSame(2, $body[1]['id']);
         $this->assertSame('Carlos', $body[1]['name']);
+        $this->assertSame('carlos@test.com', $body[1]['email']);
+        $this->assertArrayNotHasKey('password', $body[1]);
     }
 
     public function testGetAll_ReturnsEmptyArrayWhenNoNurses(): void
@@ -123,6 +140,229 @@ class NurseControllerTest extends TestCase
 
         $this->assertSame(200, $response->getStatusCode());
         $this->assertSame([], $body);
+    }
+
+    // ==========================================
+    // GET /nurse/name/{name} (findByName)
+    // ==========================================
+
+    public function testFindByName_Returns200WithoutPassword(): void
+    {
+        $nurse = $this->nurse('Ana', 'ana@test.com', 'secret-hash', 5);
+
+        $repo = $this->createMock(NurseRepository::class);
+        $repo->expects($this->once())
+            ->method('findByName')
+            ->with('Ana')
+            ->willReturn($nurse);
+
+        $response = $this->controller()->findByName('Ana', $repo);
+        $body = json_decode($response->getContent(), true);
+
+        $this->assertSame(200, $response->getStatusCode());
+        $this->assertSame(5, $body['id']);
+        $this->assertSame('Ana', $body['name']);
+        $this->assertSame('ana@test.com', $body['email']);
+        $this->assertArrayNotHasKey('password', $body);
+    }
+
+    public function testFindByName_Returns404WhenNotFound(): void
+    {
+        $repo = $this->createMock(NurseRepository::class);
+        $repo->expects($this->once())
+            ->method('findByName')
+            ->with('Unknown')
+            ->willReturn(null);
+
+        $response = $this->controller()->findByName('Unknown', $repo);
+        $body = json_decode($response->getContent(), true);
+
+        $this->assertSame(404, $response->getStatusCode());
+        $this->assertSame('Nurse not found', $body['error']);
+    }
+
+    // ==========================================
+    // GET /nurse/search (search)
+    // ==========================================
+
+    public function testSearch_Returns200WithMatchingNursesWithoutPassword(): void
+    {
+        $nurse1 = $this->nurse('Ana', 'ana@test.com', 'hash1', 1);
+        $nurse2 = $this->nurse('Antonio', 'antonio@test.com', 'hash2', 2);
+
+        $repo = $this->createMock(NurseRepository::class);
+        $repo->expects($this->once())
+            ->method('searchByName')
+            ->with('An')
+            ->willReturn([$nurse1, $nurse2]);
+
+        $request = Request::create('/nurse/search', 'GET', ['q' => ' An ']);
+        $response = $this->controller()->search($request, $repo);
+        $body = json_decode($response->getContent(), true);
+
+        $this->assertSame(200, $response->getStatusCode());
+        $this->assertCount(2, $body);
+        $this->assertSame(1, $body[0]['id']);
+        $this->assertSame('Ana', $body[0]['name']);
+        $this->assertSame('ana@test.com', $body[0]['email']);
+        $this->assertArrayNotHasKey('password', $body[0]);
+        $this->assertSame(2, $body[1]['id']);
+        $this->assertSame('Antonio', $body[1]['name']);
+        $this->assertArrayNotHasKey('password', $body[1]);
+    }
+
+    public function testSearch_Returns200WithEmptyArrayWhenNoMatches(): void
+    {
+        $repo = $this->createMock(NurseRepository::class);
+        $repo->expects($this->once())
+            ->method('searchByName')
+            ->with('Zzz')
+            ->willReturn([]);
+
+        $request = Request::create('/nurse/search', 'GET', ['q' => 'Zzz']);
+        $response = $this->controller()->search($request, $repo);
+        $body = json_decode($response->getContent(), true);
+
+        $this->assertSame(200, $response->getStatusCode());
+        $this->assertSame([], $body);
+    }
+
+    #[DataProvider('emptySearchQueryProvider')]
+    public function testSearch_Returns400WhenQueryIsMissingOrEmpty(array $query): void
+    {
+        $repo = $this->createMock(NurseRepository::class);
+        $repo->expects($this->never())->method('searchByName');
+
+        $request = Request::create('/nurse/search', 'GET', $query);
+        $response = $this->controller()->search($request, $repo);
+        $body = json_decode($response->getContent(), true);
+
+        $this->assertSame(400, $response->getStatusCode());
+        $this->assertSame('Search query parameter "q" is required', $body['error']);
+    }
+
+    public static function emptySearchQueryProvider(): array
+    {
+        return [
+            'missing q' => [[]],
+            'empty q' => [['q' => '']],
+            'whitespace q' => [['q' => '   ']],
+            'array q' => [['q' => ['Ana']]],
+        ];
+    }
+
+    public function testSearch_Returns500OnDatabaseFailure(): void
+    {
+        $repo = $this->createMock(NurseRepository::class);
+        $repo->method('searchByName')->willThrowException(
+            new class ('db down') extends \RuntimeException implements ORMException {
+            }
+        );
+
+        $request = Request::create('/nurse/search', 'GET', ['q' => 'Ana']);
+        $response = $this->controller()->search($request, $repo);
+
+        $this->assertSame(500, $response->getStatusCode());
+    }
+
+    // ==========================================
+    // POST /nurse/login (login)
+    // ==========================================
+
+    public function testLogin_Returns200WithNurseDataAndWithoutPassword(): void
+    {
+        $hash = password_hash('Password123', PASSWORD_BCRYPT);
+        $nurse = $this->nurse('Ana', 'ana@test.com', $hash, 7);
+
+        $repo = $this->createMock(NurseRepository::class);
+        $repo->expects($this->once())
+            ->method('findByUsername')
+            ->with('ana@test.com')
+            ->willReturn($nurse);
+
+        $request = $this->jsonRequest([
+            'username' => ' ana@test.com ',
+            'password' => 'Password123',
+        ], 'POST', '/nurse/login');
+
+        $response = $this->controller()->login($request, $repo);
+        $body = json_decode($response->getContent(), true);
+
+        $this->assertSame(200, $response->getStatusCode());
+        $this->assertTrue($body['success']);
+        $this->assertSame(7, $body['id']);
+        $this->assertSame('Ana', $body['name']);
+        $this->assertSame('ana@test.com', $body['email']);
+        $this->assertArrayNotHasKey('password', $body);
+    }
+
+    #[DataProvider('invalidLoginPayloadProvider')]
+    public function testLogin_Returns400WhenCredentialsAreMissingOrEmpty(mixed $payload): void
+    {
+        $repo = $this->createMock(NurseRepository::class);
+        $repo->expects($this->never())->method('findByUsername');
+
+        $request = $this->jsonRequest($payload, 'POST', '/nurse/login');
+        $response = $this->controller()->login($request, $repo);
+        $body = json_decode($response->getContent(), true);
+
+        $this->assertSame(400, $response->getStatusCode());
+        $this->assertFalse($body['success']);
+        $this->assertSame('Username and password are required', $body['message']);
+    }
+
+    public static function invalidLoginPayloadProvider(): array
+    {
+        return [
+            'malformed json' => ['{not valid json}'],
+            'missing username' => [['password' => 'Password123']],
+            'missing password' => [['username' => 'Ana']],
+            'blank username' => [['username' => '   ', 'password' => 'Password123']],
+            'empty password' => [['username' => 'Ana', 'password' => '']],
+        ];
+    }
+
+    public function testLogin_Returns401WhenNurseNotFound(): void
+    {
+        $repo = $this->createMock(NurseRepository::class);
+        $repo->expects($this->once())
+            ->method('findByUsername')
+            ->with('Unknown')
+            ->willReturn(null);
+
+        $request = $this->jsonRequest([
+            'username' => 'Unknown',
+            'password' => 'Password123',
+        ], 'POST', '/nurse/login');
+
+        $response = $this->controller()->login($request, $repo);
+        $body = json_decode($response->getContent(), true);
+
+        $this->assertSame(401, $response->getStatusCode());
+        $this->assertSame(['success' => false], $body);
+    }
+
+    public function testLogin_Returns401WhenPasswordIsInvalid(): void
+    {
+        $hash = password_hash('Password123', PASSWORD_BCRYPT);
+        $nurse = $this->nurse('Ana', 'ana@test.com', $hash, 7);
+
+        $repo = $this->createMock(NurseRepository::class);
+        $repo->expects($this->once())
+            ->method('findByUsername')
+            ->with('Ana')
+            ->willReturn($nurse);
+
+        $request = $this->jsonRequest([
+            'username' => 'Ana',
+            'password' => 'WrongPassword',
+        ], 'POST', '/nurse/login');
+
+        $response = $this->controller()->login($request, $repo);
+        $body = json_decode($response->getContent(), true);
+
+        $this->assertSame(401, $response->getStatusCode());
+        $this->assertSame(['success' => false], $body);
     }
 
     // ==========================================
