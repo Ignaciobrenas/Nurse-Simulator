@@ -1,87 +1,183 @@
 ﻿<div align="center">
 
-<img src="docs/assets/nurse-logo-stacked.svg" alt="NurseSimulator Official Brand Logo" width="270" />
+<img src="docs/assets/nurse-logo-stacked.svg" alt="NurseSimulator Official Stacked Brand Logo" width="290" />
 
-# Nurse Simulator — Backend API
+# Nurse Simulator — Backend REST API
+
+<sub><em>API REST Backend en Symfony 7.4, Doctrine ORM y PostgreSQL 15 para la Gestión Hospitalaria de Personal de Enfermería</em></sub>
+
+<br />
 
 [![Symfony](https://img.shields.io/badge/Symfony-7.4-000000?style=for-the-badge&logo=symfony&logoColor=white)](https://symfony.com/)
-[![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Supabase](https://img.shields.io/badge/Supabase-Database-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
-[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/)
-[![PHPUnit](https://img.shields.io/badge/PHPUnit-11-378839?style=for-the-badge&logo=php&logoColor=white)](tests/)
-[![Postman](https://img.shields.io/badge/Postman-Newman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)](docs/postman/)
-[![Composer](https://img.shields.io/badge/Composer-2.x-885630?style=for-the-badge&logo=composer&logoColor=white)](composer.json)
-[![STUCOM](https://img.shields.io/badge/STUCOM-Pelai%20(Barcelona)-E2001A?style=for-the-badge)](https://www.stucom.com/)
-[![Course](https://img.shields.io/badge/DAW%202-2026%2F27-4B0082?style=for-the-badge)](#)
+[![Supabase](https://img.shields.io/badge/Supabase-Cloud%20DB-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
+[![PHPUnit](https://img.shields.io/badge/PHPUnit_11-82%20Tests%20%7C%20246%20Assertions-378839?style=for-the-badge&logo=php&logoColor=white)](tests/)
+[![Newman](https://img.shields.io/badge/Postman-Newman%20E2E-FF6C37?style=for-the-badge&logo=postman&logoColor=white)](docs/postman/)
+[![PSR-12](https://img.shields.io/badge/Code_Quality-PSR--12-4B0082?style=for-the-badge&logo=githubactions&logoColor=white)](.php-cs-fixer.dist.php)
+[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-4%20CI%20Pipelines-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/)
+[![STUCOM](<https://img.shields.io/badge/STUCOM-Pelai%20(Barcelona)-E2001A?style=for-the-badge>)](https://www.stucom.com/)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
 <p align="center">
-  <strong>API REST de Simulación y Gestión Hospitalaria de Personal de Enfermería</strong><br>
-  M0616 — Proyecto Intermodular | 2º Desarrollo de Aplicaciones Web (DAW)
+  <strong>Production-Grade Symfony 7.4 REST API with Full CRUD, Bcrypt Authentication, Partial Name Search, CORS &amp; Automated CI/CD</strong><br />
+  <sub><em>API REST en Symfony 7.4 con CRUD completo, autenticación Bcrypt, búsqueda parcial por nombre, CORS y CI/CD automatizado · M0616 Proyecto Intermodular</em></sub>
 </p>
 
-[Documentación Completa (ES)](docs/general/DOCUMENTACION_ES.md) • [Full Documentation (EN)](docs/general/DOCUMENTATION_EN.md) • [Identidad Visual (DESIGN.md)](DESIGN.md) • [Guía de Agentes (AGENTS.md)](AGENTS.md) • [Colección Postman](docs/postman/nurse-api.postman_collection.json)
+[Full Documentation (EN)](docs/general/DOCUMENTATION_EN.md) • [Documentación Completa (ES)](docs/general/DOCUMENTACION_ES.md) • [Brand Identity (`DESIGN.md`)](DESIGN.md) • [AI Guidelines (`AGENTS.md`)](AGENTS.md) • [Postman Collection](docs/postman/nurse-api.postman_collection.json) • [Frontend SPA (`Nurse-Simulator-Frontend`)](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend)
 
 ---
 
 </div>
 
-## 1. Sobre el Proyecto
+## Table of Contents
 
-**Nurse Simulator** es una API REST desarrollada con **Symfony 7.4** y **PHP 8.2+** orientada a simular la administración, consulta e identificación de los enfermeros de un complejo hospitalario.
+<sub><em>Índice de contenidos</em></sub>
 
-Este proyecto forma parte de la fase inicial (**pr03 — Introducción Backend**) del **Proyecto Intermodular (M0616)** cursado en **2º DAW** en el centro **STUCOM Pelai (Barcelona)** durante el curso académico **2026/2027**.
-
-### Equipo de Desarrollo y Roles (Grupo pr03)
-
-| Miembro | Rol y Responsabilidades | GitHub |
-|---|---|---|
-| **Ignacio Breñas** | **Project Manager & Tech Lead**<br>• Dirección y organización integral del equipo de desarrollo.<br>• Creación y estructuración de las ramas de trabajo individuales de cada miembro.<br>• Definición, reparto y seguimiento de Issues en el tablero de GitHub Projects.<br>• Supervisión de calidad, revisión e integración de Pull Requests asegurando el correcto funcionamiento global.<br>• Inicialización del framework Symfony 7.4 y centralización de la suite de pruebas en Postman. | [@Ignaciobrenas](https://github.com/Ignaciobrenas) |
-| **Christopher Roger Tito** | **Desarrollador Backend**<br>• Implementación del endpoint de lectura general de enfermeros (`getAll`).<br>• Pruebas y evidencias en Postman para el listado global. | [@RogerTito455](https://github.com/RogerTito455) |
-| **Zehao Yin** | **Desarrollador Backend**<br>• Implementación del endpoint de búsqueda por nombre (`findByName`).<br>• Ampliación del dataset de pruebas a 1.000 enfermeros en JSON. | [@zyin-08](https://github.com/zyin-08) |
-| **Gorka Ramirez** | **Desarrollador Backend**<br>• Implementación del endpoint de validación y login de enfermeros (`login`).<br>• Pruebas unitarias de credenciales y evidencias en Postman. | [@gorkaramirez936](https://github.com/gorkaramirez936) |
+1. [Project Overview & Multi-Repo Ecosystem](#1-project-overview--multi-repo-ecosystem)
+2. [Brand Identity, Official Logo Suite & Design Decisions](#2-brand-identity-official-logo-suite--design-decisions)
+3. [REST API Specification & Security Contract](#3-rest-api-specification--security-contract)
+4. [Architecture, UML & Sequence Maps](#4-architecture-uml--sequence-maps)
+5. [Testing, Postman E2E, CORS & CI/CD Pipelines](#5-testing-postman-e2e-cors--cicd-pipelines)
+6. [Quickstart, Migrations & cURL Verification Playbook](#6-quickstart-migrations--curl-verification-playbook)
+7. [Repository Structure Map](#7-repository-structure-map)
 
 ---
 
-## 2. Objetivos de la Práctica (STUCOM pr03)
+## 1. Project Overview & Multi-Repo Ecosystem
 
-Siguiendo las especificaciones del documento oficial docente (`pr03_Introduccio_back_end`):
-1. **Aprendizaje y bases del trabajo grupal con Symfony:** Creación de proyecto modular e integración progresiva de ramas de trabajo en equipo.
-2. **Desarrollo de API REST estática:** Exposición de endpoints HTTP que devuelven respuestas en formato JSON a partir de datos estructurados en archivos (simulando persistencia previa a la introducción de bases de datos relacionales).
-3. **Flujo de trabajo individual a grupal:**
-   - Desarrollo individual de endpoints especializados por cada miembro.
-   - Fusión e integración coordinada en un repositorio común (`group repo`).
-4. **Verificación exhaustiva:** Chequeo funcional de cada endpoint mediante **Postman** y registro de evidencias.
+<sub><em>1. Resumen del proyecto y ecosistema multi-repositorio</em></sub>
 
----
+**Nurse Simulator — Backend** is a modular REST API built with **PHP 8.2+**, **Symfony 7.4**, and **Doctrine ORM 3.7**, backed by **PostgreSQL 15** (**Supabase** in shared/cloud environments and ephemeral PostgreSQL 15 containers in GitHub Actions CI). It powers all nursing staff registration, authentication, search, roster management, and account lifecycle operations consumed by [`Nurse-Simulator-Frontend`](https://github.com/Ignaciobrenas/Nurse-Simulator-Frontend).
 
-## 3. Arquitectura y Esquemas UML
+<sub><em><strong>Nurse Simulator — Backend</strong> es la API REST modular construida con <strong>PHP 8.2+, Symfony 7.4 y Doctrine ORM 3.7</strong> sobre <strong>PostgreSQL 15 / Supabase</strong>, encargada del registro, autenticación, búsqueda y gestión CRUD completa consumida por el cliente Angular.</em></sub>
 
-### 3.1. Esquema de Integración Modular (Trabajo Individual -> Repositorio Común)
+### Full-Stack Ecosystem Map
 
-Tal y como especifica la práctica, cada integrante del equipo desarrolló su funcionalidad antes de confluir en el controlador grupal integrado:
+<sub><em>Mapa del ecosistema Full-Stack</em></sub>
 
 ```mermaid
-graph TD
-    subgraph Desarrollos Individuales
-        M1["Member 1 (Gorka)<br><b>NurseController</b><br>+login(user, pw): boolean"]
-        M2["Member 2 (Roger)<br><b>NurseController</b><br>+getAll(): List&lt;Nurse&gt;"]
-        M3["Member 3 (Zehao)<br><b>NurseController</b><br>+findByName(name): Nurse"]
-    end
-
-    subgraph Repositorio Grupal Centralizado
-        GC["Grupo pr03 (Ignacio, Roger, Zehao, Gorka)<br><b>NurseController</b><br>─────────────────────────────<br>+getAll(): JsonResponse<br>+findByName(name: string): JsonResponse<br>+login(request: Request): JsonResponse"]
-    end
-
-    M1 -->|Integración Pull Request| GC
-    M2 -->|Integración Pull Request| GC
-    M3 -->|Integración Pull Request| GC
+flowchart LR
+    Client["Nurse-Simulator-Frontend<br>Angular 22 SPA · Signals · authGuard<br>http://localhost:4200"] -- "HTTP JSON<br>Dev Proxy /api or CORS" --> API["Nurse-Simulator (This Repo)<br>Symfony 7.4 · NurseController (8 Endpoints)<br>http://127.0.0.1:8000"]
+    API -- "nelmio/cors-bundle<br>CORS_ALLOW_ORIGIN" --> Client
+    API -- "Doctrine ORM 3.7<br>NurseRepository · Bcrypt" --> PG[("PostgreSQL 15 / Supabase<br>nurse table · 101,006+ rows tested")]
+    API -. "Backup Seed" .-> Seed["data/nurses.json<br>1,000-nurse fixture dataset"]
 ```
+
+### Development Team & Ownership (PR03 – PR07)
+
+<sub><em>Equipo de desarrollo y reparto de responsabilidades</em></sub>
+
+| Member | Role & Key Backend Contributions | GitHub |
+| :--- | :--- | :--- |
+| **Ignacio Breñas Muñoz** | **Project Manager & Tech Lead**<br>• Project governance ([Project #8](https://github.com/users/Ignaciobrenas/projects/8)), branching strategy, PR reviews & releases (`v0.3.0`, `v0.4.0`).<br>• Symfony 7.4 bootstrap, `DELETE /nurse/{id}` (`#57`), `1-crud-phpunit.yml` CI pipeline (`#58`), bilingual technical docs (`#6`, `#44`, `#62`), shared `AGENTS.md`, and cross-repo SVG Brand Identity integration (`#23`). | [@Ignaciobrenas](https://github.com/Ignaciobrenas) |
+| **Christopher Roger Tito** | **Full-Stack Developer**<br>• `GET /nurse/index` (file & DB), `3-code-quality.yml` PSR-12 CI pipeline (`#60`), `nelmio/cors-bundle` Angular CORS integration & security patch updates (`#81`), and Postman verification. | [@RogerTito455](https://github.com/RogerTito455) |
+| **Gorka Ramirez** | **Full-Stack Developer**<br>• `POST /nurse/login` (file & DB), `POST /nurse` create endpoint (`#54`), `GET /nurse/search?q=` partial search & sanitized login/list responses omitting passwords (`#82`), and PHPUnit test suites. | [@gorkarmz](https://github.com/gorkarmz) |
+| **Zehao Yin** | **Full-Stack Developer**<br>• `GET /nurse/name/{name}` (file & DB), `GET /nurse/{id}` (`#55`), `PUT /nurse/{id}` (`#56`), `2-api-postman.yml` Newman E2E & `4-security-audit.yml` CI pipelines (`#59`, `#61`), and 1,000-nurse seed dataset. | [@zyin-08](https://github.com/zyin-08) |
 
 ---
 
-### 3.2. Diagrama de Clases UML
+## 2. Brand Identity, Official Logo Suite & Design Decisions
+
+<sub><em>2. Identidad visual compartida, familia completa de logotipos y decisiones de diseño</em></sub>
+
+Both **Nurse Simulator** repositories share a unified **100% vector `.svg` brand identity** stored locally under [`docs/assets/`](docs/assets/) and documented in [`DESIGN.md`](DESIGN.md). Every HTTP status code returned by Symfony maps deterministically to a semantic color token, custom Nurse Pokémon icon, or diagnostic error scene in the Angular client.
+
+<sub><em>Ambos repositorios comparten la misma identidad <strong>100 % vectorial (.svg)</strong> almacenada en <code>docs/assets/</code>: cada código HTTP devuelto por la API se traduce de forma semántica en iconos e ilustraciones de la mascota en el Frontend.</em></sub>
+
+### 2.1. Official Logos, Wordmarks, Favicon & Avatars (`docs/assets/`)
+
+<sub><em>Todos los logotipos, wordmarks, favicon y avatares oficiales del ecosistema</em></sub>
+
+| Brand Asset | Preview | Repository Path | Purpose |
+| :--- | :---: | :--- | :--- |
+| **Stacked Vertical Lockup** | <img src="docs/assets/nurse-logo-stacked.svg" alt="NurseSimulator Stacked Logo" width="145" /> | [`docs/assets/nurse-logo-stacked.svg`](docs/assets/nurse-logo-stacked.svg) | Primary cover lockup for repositories, technical PDFs, and presentations. |
+| **Horizontal Wordmark (Light)** | <img src="docs/assets/nurse-logo-wordmark.svg" alt="NurseSimulator Wordmark Light" width="240" /> | [`docs/assets/nurse-logo-wordmark.svg`](docs/assets/nurse-logo-wordmark.svg) | Custom curve-traced lettering with ECG pulse for light surfaces and docs. |
+| **Horizontal Wordmark (Dark)** | <img src="docs/assets/nurse-logo-wordmark-dark.svg" alt="NurseSimulator Wordmark Dark" width="240" /> | [`docs/assets/nurse-logo-wordmark-dark.svg`](docs/assets/nurse-logo-wordmark-dark.svg) | High-contrast dark-header variant used on `#114F4E` pine-emerald banners. |
+| **Official Circular Emblem** | <img src="docs/assets/nurse-logo.svg" alt="NurseSimulator Circular Emblem" width="76" /> | [`docs/assets/nurse-logo.svg`](docs/assets/nurse-logo.svg) | Compact isotipo for mobile headers, footers, and compact documentation badges. |
+| **Vector Favicon** | <img src="docs/assets/favicon.svg" alt="NurseSimulator Favicon" width="48" /> | [`docs/assets/favicon.svg`](docs/assets/favicon.svg) | Reinforced-stroke micro-emblem optimized for `16×16`–`32×32` browser tabs. |
+| **Roster Banner Mascot** | <img src="docs/assets/nurse-list.svg" alt="Nurse List Banner" width="76" /> | [`docs/assets/nurse-list.svg`](docs/assets/nurse-list.svg) | Directory header mascot paired with `GET /nurse/index` roster management. |
+| **Nurse Profile Avatar** | <img src="docs/assets/nurse-silhouette.svg" alt="Nurse Silhouette Avatar" width="68" /> | [`docs/assets/nurse-silhouette.svg`](docs/assets/nurse-silhouette.svg) | Default deterministic profile avatar representing `Nurse` entity records. |
+| **Staff Login Avatar** | <img src="docs/assets/user-avatar.svg" alt="Staff Access Avatar" width="68" /> | [`docs/assets/user-avatar.svg`](docs/assets/user-avatar.svg) | Authentication portal avatar paired with `POST /nurse/login`. |
+
+### 2.2. Backend Engineering & Brand Design Decisions
+
+<sub><em>Decisiones clave de ingeniería Backend y coherencia visual</em></sub>
+
+| Decision | Rationale & Implementation Detail | Benefit |
+| :--- | :--- | :--- |
+| **Strict HTTP Semantics & Zero-Password Serialization** | `NurseController` never returns `password` hashes in `POST /nurse`, `GET /nurse/index`, `GET /nurse/{id}`, `GET /nurse/search`, `PUT /nurse/{id}`, or `POST /nurse/login`; `PUT` returns `204 No Content` when no fields changed. | Zero credential leakage (verified on **101,006 live rows**) and crystal-clear client state handling. |
+| **Bcrypt Password Hashing + Legacy Compatibility** | New registrations and password updates hash via `password_hash($pw, PASSWORD_BCRYPT)`; `login()` validates with `password_verify()` (with fallback for pre-hashed seed fixtures). | Industry-standard password protection without breaking seeded academic datasets. |
+| **Explicit Validation & Route Ordering** | `/nurse/search` is declared **before** `/nurse/{id}` so `search` is never captured as `{id}`; `{id}` omits Symfony route regex constraints intentionally so `/nurse/abc` returns `400 Bad Request` instead of generic `404`/`405`. | Predictable REST contract covered by 82 PHPUnit tests & Postman assertions. |
+| **Dedicated CORS Configuration (`#81`)** | `nelmio/cors-bundle` (`config/packages/nelmio_cors.yaml`) answers `OPTIONS` preflight requests for `CORS_ALLOW_ORIGIN` (`^http://localhost:4200$`) across `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS`. | Enables direct Angular production builds (`ng build`) alongside local dev proxy. |
+| **Shared 100% Vector Brand System (`#23`)** | Mirrors all 44 SVG brand assets (`#114F4E` Deep Pine, `#147A63` Emerald, `#60D3A8` Clinical Mint, WCAG 2.1 AA/AAA) across Backend and Frontend. | Unified executive presentation linking every API HTTP status code to its UI visual state. |
+
+### 2.3. HTTP Status to Visual State Mapping (`docs/assets/illustrations/`)
+
+<sub><em>Correspondencia entre códigos HTTP de la API y escenas vectoriales del ecosistema</em></sub>
+
+| `404 Not Found` (`GET /nurse/{id}`, `/name`) | `401 Unauthorized` (`POST /nurse/login`) | `403 Restricted / Lockout` |
+| :---: | :---: | :---: |
+| <img src="docs/assets/illustrations/error-404.svg" width="225" alt="HTTP 404" /><br><sub>Unknown ID / route fallback</sub> | <img src="docs/assets/illustrations/error-401.svg" width="225" alt="HTTP 401" /><br><sub>Invalid credentials or missing session</sub> | <img src="docs/assets/illustrations/error-403.svg" width="225" alt="HTTP 403" /><br><sub>Restricted access / UI lockout</sub> |
+
+| `500 Internal Server Error` | `Network Offline` (`status 0`) | `Empty Result Set` (`200 []`) |
+| :---: | :---: | :---: |
+| <img src="docs/assets/illustrations/error-500.svg" width="225" alt="HTTP 500" /><br><sub>DB/ORM fault (sanitized JSON error)</sub> | <img src="docs/assets/illustrations/error-offline.svg" width="225" alt="Offline" /><br><sub>Unreachable Symfony server</sub> | <img src="docs/assets/illustrations/empty-state.svg" width="225" alt="Empty State" /><br><sub>Zero matches in `/nurse/search`</sub> |
+
+### 2.4. Complete 30-Icon Nurse Pokémon Visual Catalog (`docs/assets/icons/`)
+
+<sub><em>Catálogo completo de los 30 iconos SVG del ecosistema Nurse Simulator</em></sub>
+
+| CRUD & Inspection (6) | | | | | |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/assets/icons/crud-create.svg" width="46" alt="POST /nurse" /><br><sub>`crud-create`</sub> | <img src="docs/assets/icons/crud-search.svg" width="46" alt="GET /nurse/search" /><br><sub>`crud-search`</sub> | <img src="docs/assets/icons/inspect-detail.svg" width="46" alt="GET /nurse/{id}" /><br><sub>`inspect-detail`</sub> | <img src="docs/assets/icons/crud-update.svg" width="46" alt="PUT /nurse/{id}" /><br><sub>`crud-update`</sub> | <img src="docs/assets/icons/crud-delete-doc.svg" width="46" alt="Discard" /><br><sub>`crud-delete-doc`</sub> | <img src="docs/assets/icons/crud-delete.svg" width="46" alt="DELETE /nurse/{id}" /><br><sub>`crud-delete`</sub> |
+
+| Alerts, Notices & Status (8) | | | | | | | |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/assets/icons/notification-bell.svg" width="42" alt="Bell" /><br><sub>`notification-bell`</sub> | <img src="docs/assets/icons/alert-success.svg" width="42" alt="200/201" /><br><sub>`alert-success`</sub> | <img src="docs/assets/icons/alert-warning.svg" width="42" alt="409 Conflict" /><br><sub>`alert-warning`</sub> | <img src="docs/assets/icons/alert-urgent.svg" width="42" alt="400/422/500" /><br><sub>`alert-urgent`</sub> | <img src="docs/assets/icons/alert-megaphone.svg" width="42" alt="Megaphone" /><br><sub>`alert-megaphone`</sub> | <img src="docs/assets/icons/broadcast-notice.svg" width="42" alt="Broadcast" /><br><sub>`broadcast-notice`</sub> | <img src="docs/assets/icons/notices-hub.svg" width="42" alt="Notices Hub" /><br><sub>`notices-hub`</sub> | <img src="docs/assets/icons/help-empty.svg" width="42" alt="Empty" /><br><sub>`help-empty`</sub> |
+
+| Security, Profiles, Clinical Operations & Support (16) | | | | | | | |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/assets/icons/auth-security.svg" width="42" alt="Auth" /><br><sub>`auth-security`</sub> | <img src="docs/assets/icons/nurse-profile.svg" width="42" alt="Profile" /><br><sub>`nurse-profile`</sub> | <img src="docs/assets/icons/profile-photo.svg" width="42" alt="Photo" /><br><sub>`profile-photo`</sub> | <img src="docs/assets/icons/contact-email.svg" width="42" alt="Email" /><br><sub>`contact-email`</sub> | <img src="docs/assets/icons/ward-metrics.svg" width="42" alt="Metrics" /><br><sub>`ward-metrics`</sub> | <img src="docs/assets/icons/ward-location.svg" width="42" alt="Location" /><br><sub>`ward-location`</sub> | <img src="docs/assets/icons/shift-schedule.svg" width="42" alt="Schedule" /><br><sub>`shift-schedule`</sub> | <img src="docs/assets/icons/shift-calendar.svg" width="42" alt="Calendar" /><br><sub>`shift-calendar`</sub> |
+| <img src="docs/assets/icons/staff-chat.svg" width="42" alt="Chat" /><br><sub>`staff-chat`</sub> | <img src="docs/assets/icons/handover-notes.svg" width="42" alt="Handover" /><br><sub>`handover-notes`</sub> | <img src="docs/assets/icons/record-add.svg" width="42" alt="Add Record" /><br><sub>`record-add`</sub> | <img src="docs/assets/icons/settings-config.svg" width="42" alt="Settings" /><br><sub>`settings-config`</sub> | <img src="docs/assets/icons/files-download.svg" width="42" alt="Download" /><br><sub>`files-download`</sub> | <img src="docs/assets/icons/medical-supplies.svg" width="42" alt="Supplies" /><br><sub>`medical-supplies`</sub> | <img src="docs/assets/icons/pharmacy-discard.svg" width="42" alt="Pharmacy" /><br><sub>`pharmacy-discard`</sub> | <img src="docs/assets/icons/system-support.svg" width="42" alt="Support" /><br><sub>`system-support`</sub> |
+
+---
+
+## 3. REST API Specification & Security Contract
+
+<sub><em>3. Especificación completa de los 8 endpoints REST y contrato de seguridad</em></sub>
+
+All endpoints live in [`src/Controller/NurseController.php`](src/Controller/NurseController.php), persist via Doctrine ORM ([`src/Entity/Nurse.php`](src/Entity/Nurse.php), [`src/Repository/NurseRepository.php`](src/Repository/NurseRepository.php)), and strictly omit password hashes from every response payload.
+
+| Method | Route | Parameters / JSON Body | HTTP Status Codes | Behavior |
+| :---: | :--- | :--- | :---: | :--- |
+| `POST` | `/nurse` | JSON: `name`, `email`, `password` (`>=8` chars, letters + digits) | `201`, `400`, `409`, `422`, `500` | Registers a new nurse with Bcrypt-hashed password and unique normalized email. |
+| `GET` | `/nurse/index` | *None* | `200`, `500` | Returns all registered nurses (`id`, `name`, `email`, never `password`). |
+| `GET` | `/nurse/{id}` | Path: `{id}` (positive integer `>= 1`) | `200`, `400`, `404`, `500` | Fetches a single nurse by primary key without exposing `password`. |
+| `GET` | `/nurse/name/{name}` | Path: `{name}` | `200`, `404` | Finds a single nurse by exact name (case-insensitive). |
+| `GET` | `/nurse/search` | Query: `?q=<partial_name>` (non-empty) | `200`, `400`, `500` | Case-insensitive partial name search returning matching nurses (`#82`). |
+| `PUT` | `/nurse/{id}` | Path: `{id}` · JSON: `name`, `email`, `password` *(optional)* | `200`, `204`, `400`, `404`, `409`, `422`, `500` | Updates nurse details; returns `204 No Content` if payload matches existing record. |
+| `DELETE` | `/nurse/{id}` | Path: `{id}` (positive integer `>= 1`) | `200`, `400`, `404`, `409`, `500` | Deletes a nurse by ID while guarding against foreign-key constraint violations (`409`). |
+| `POST` | `/nurse/login` | JSON: `username` (name or email), `password` | `200`, `400`, `401` | Verifies credentials via Bcrypt and returns `{ success: true, id, name, email }`. |
+
+### CORS Policy (`config/packages/nelmio_cors.yaml`, Issue `#81`)
+
+<sub><em>Configuración de cabeceras CORS para el cliente Angular</em></sub>
+
+- **Allowed Origin:** `CORS_ALLOW_ORIGIN` env variable (default in `.env.example`: `^http://localhost:4200$`).
+- **Allowed Methods:** `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS`.
+- **Allowed Headers:** `Content-Type`, `Accept`, `Authorization`.
+- **Evidence:** [`docs/cors/`](docs/cors/) (`corsPreflightOK.png`, `corsCrossOriginRequests.png`, `corsPhpUnitTests.png`).
+
+---
+
+## 4. Architecture, UML & Sequence Maps
+
+<sub><em>4. Diagramas UML de clases, flujo de enrutamiento y secuencias Doctrine/PostgreSQL</em></sub>
+
+### 4.1. UML Class Diagram
+
+<sub><em>Diagrama de clases UML del backend Symfony + Doctrine ORM</em></sub>
 
 ```mermaid
 classDiagram
@@ -95,397 +191,253 @@ classDiagram
     class AbstractController {
         <<Symfony Framework>>
         +json(data, status, headers, context) JsonResponse
-        +getParameter(name) mixed
     }
 
     class NurseController {
-        +create(request: Request, em: EntityManagerInterface) JsonResponse
-        +getAll(repo: NurseRepository) JsonResponse
-        +getById(id: string, repo: NurseRepository) JsonResponse
-        +findByName(name: string, repo: NurseRepository) JsonResponse
-        +update(id: string, request: Request, repo: NurseRepository, em: EntityManagerInterface) JsonResponse
-        +delete(id: string, repo: NurseRepository, em: EntityManagerInterface) JsonResponse
-        +login(request: Request, repo: NurseRepository) JsonResponse
+        +create(request, entityManager) JsonResponse
+        +getAll(nurseRepository) JsonResponse
+        +getById(id, nurseRepository) JsonResponse
+        +findByName(name, nurseRepository) JsonResponse
+        +search(request, nurseRepository) JsonResponse
+        +update(id, request, nurseRepository, entityManager) JsonResponse
+        +delete(id, nurseRepository, entityManager) JsonResponse
+        +login(request, nurseRepository) JsonResponse
     }
 
     class NurseRepository {
-        <<Service Entity Repository>>
+        <<ServiceEntityRepository>>
         +find(id) ?Nurse
-        +findOneBy(criteria) ?Nurse
         +findAll() Nurse[]
+        +findByName(name) ?Nurse
+        +findByUsername(username) ?Nurse
+        +searchByName(query) Nurse[]
     }
 
     class Nurse {
-        <<Doctrine Entity>>
-        +int id
-        +string name
-        +string email
-        +string password
-        +getId() ?int
-        +getName() string
-        +getEmail() string
-        +getPassword() string
-    }
-
-    class JsonResponse {
-        <<Symfony HttpFoundation>>
-        +int statusCode
-        +string content
-    }
-
-    class Request {
-        <<Symfony HttpFoundation>>
-        +getContent() string
+        <<Doctrine Entity · PostgreSQL>>
+        -?int id
+        -string name
+        -string email
+        -string password
+        +toArray() array
+        +jsonSerialize() array
     }
 
     AbstractController <|-- NurseController
-    NurseController ..> Request : recibe
-    NurseController ..> JsonResponse : retorna
-    NurseController ..> NurseRepository : consulta
-    NurseController ..> Nurse : instancia y manipula
-    NurseRepository ..> Nurse : gestiona persistencia en PostgreSQL
-    Kernel ..> NurseController : enruta peticiones
+    Kernel ..> NurseController : routes HTTP requests
+    NurseController ..> NurseRepository : queries
+    NurseController ..> Nurse : creates & mutates
+    NurseRepository ..> Nurse : persists via Doctrine ORM
 ```
 
----
+### 4.2. Sequence Diagrams (PostgreSQL 15 & Doctrine ORM)
 
-### 3.3. Diagramas de Secuencia
+<sub><em>Diagramas de secuencia de autenticación (`POST /nurse/login`) y alta (`POST /nurse`)</em></sub>
 
-#### A. Inicio de Sesión (`POST /nurse/login`)
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Cliente as Cliente / Postman
-    participant Router as Symfony Router
+    actor Client as Angular SPA / Postman
+    participant CORS as NelmioCorsBundle
     participant Ctrl as NurseController
-    participant FS as data/nurses.json
+    participant Repo as NurseRepository
+    participant DB as PostgreSQL 15 / Supabase
 
-    Cliente->>Router: POST /nurse/login (body: username, password)
-    Router->>Ctrl: login(Request $request)
-    alt Falta username o password
-        Ctrl-->>Cliente: 400 Bad Request {"success": false, "message": "..."}
-    else Parámetros presentes
-        Ctrl->>FS: file_get_contents() + json_decode()
-        FS-->>Ctrl: Array de enfermeros
-        loop Búsqueda por email o nombre (case-insensitive)
-            Ctrl->>Ctrl: Comparar (email == username || name == username) && password == pw
-        end
-        alt Credenciales correctas
-            Ctrl-->>Cliente: 200 OK {"success": true}
-        else Credenciales incorrectas
-            Ctrl-->>Cliente: 401 Unauthorized {"success": false}
+    Client->>CORS: POST /nurse/login { username, password }
+    CORS->>Ctrl: Forward request + Access-Control-Allow-* headers
+    alt Missing username or password
+        Ctrl-->>Client: 400 Bad Request { success: false, message }
+    else Valid payload
+        Ctrl->>Repo: findByUsername(trim(username))
+        Repo->>DB: SELECT * FROM nurse WHERE email/name matches
+        DB-->>Repo: Nurse entity or null
+        alt Password matches (password_verify)
+            Ctrl-->>Client: 200 OK { success: true, id, name, email }
+        else Not found or wrong password
+            Ctrl-->>Client: 401 Unauthorized { success: false }
         end
     end
 ```
 
-#### B. Consulta General (`GET /nurse/index`)
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Cliente as Cliente / Postman
-    participant Router as Symfony Router
-    participant Ctrl as NurseController
-    participant FS as data/nurses.json
+### 4.3. HTTP Request & Error Decision Map
 
-    Cliente->>Router: GET /nurse/index
-    Router->>Ctrl: getAll()
-    Ctrl->>FS: is_file(data/nurses.json)?
-    alt Archivo no encontrado
-        Ctrl-->>Cliente: 500 Internal Server Error {"error": "nurses.json not found"}
-    else Archivo existe
-        Ctrl->>FS: json_decode(file_get_contents())
-        alt JSON no válido
-            Ctrl-->>Cliente: 500 Internal Server Error {"error": "nurses.json is not valid"}
-        else JSON correcto
-            Ctrl-->>Cliente: 200 OK [ Array con 1.000 enfermeros ]
-        end
-    end
-```
-
-#### C. Búsqueda por Nombre (`GET /nurse/name/{name}`)
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Cliente as Cliente / Postman
-    participant Router as Symfony Router
-    participant Ctrl as NurseController
-    participant FS as data/nurses.json
-
-    Cliente->>Router: GET /nurse/name/{name}
-    Router->>Ctrl: findByName(string $name)
-    Ctrl->>FS: file_get_contents() + json_decode()
-    FS-->>Ctrl: Array de enfermeros
-    loop Coincidencia sin distinción de mayúsculas
-        Ctrl->>Ctrl: strcasecmp(nurse['name'], name) === 0
-    end
-    alt Enfermero localizado
-        Ctrl-->>Cliente: 200 OK { "id": 1, "name": "Ana", ... }
-    else No encontrado
-        Ctrl-->>Cliente: 404 Not Found {"error": "Nurse not found"}
-    end
-```
-
----
-
-### 3.4. Diagrama de Flujo Lógico de la Aplicación
+<sub><em>Mapa de decisión de peticiones HTTP y códigos de estado</em></sub>
 
 ```mermaid
 flowchart TD
-    Start([Petición HTTP entrante]) --> RouteCheck{¿Ruta registrada?}
-    RouteCheck -- No --> R404[404 Route Not Found]
-    RouteCheck -- Sí --> EndpointSwitch{Selección de Endpoint}
-
-    %% Rama /nurse/index
-    EndpointSwitch -- GET /nurse/index --> CheckFile1{¿Existe nurses.json?}
-    CheckFile1 -- No --> Err500_1[500: nurses.json not found]
-    CheckFile1 -- Sí --> Parse1{¿JSON parseable?}
-    Parse1 -- No --> Err500_2[500: nurses.json is not valid]
-    Parse1 -- Sí --> Resp200_All[200 OK: Lista total de enfermeros]
-
-    %% Rama /nurse/name/{name}
-    EndpointSwitch -- GET /nurse/name/{name} --> LoadFile2[Cargar nurses.json]
-    LoadFile2 --> LoopSearch{¿Coincide strcasecmp?}
-    LoopSearch -- Sí --> Resp200_Nurse[200 OK: Objeto del enfermero]
-    LoopSearch -- No --> Err404_Nurse[404 Not Found: Nurse not found]
-
-    %% Rama /nurse/login
-    EndpointSwitch -- POST /nurse/login --> CheckBody{¿Vienen username y password?}
-    CheckBody -- No --> Err400[400 Bad Request: Username and password required]
-    CheckBody -- Sí --> MatchCreds{¿Coinciden credenciales?}
-    MatchCreds -- Sí --> Resp200_Log[200 OK: success true]
-    MatchCreds -- No --> Err401[401 Unauthorized: success false]
+    Start(["Incoming HTTP Request"]) --> CorsCheck{"Origin allowed<br>(CORS_ALLOW_ORIGIN)?"}
+    CorsCheck -- "OPTIONS Preflight" --> Preflight["204/200 CORS Headers"]
+    CorsCheck -- "API Call" --> Router{"Route Matched?"}
+    Router -- "No" --> R404["404 Route Not Found"]
+    Router -- "POST /nurse" --> ValCreate{"Valid JSON, email<br>& strong password?"}
+    ValCreate -- "Malformed / Missing" --> R400["400 Bad Request"]
+    ValCreate -- "Invalid Format" --> R422["422 Unprocessable Entity"]
+    ValCreate -- "Duplicate Email" --> R409["409 Conflict"]
+    ValCreate -- "Valid" --> R201["201 Created (Bcrypt, no password returned)"]
+    Router -- "GET /nurse/index & /search" --> QueryDB["Doctrine Query -> Omit Password"] --> R200["200 OK JSON"]
+    Router -- "PUT / DELETE /nurse/{id}" --> ValidId{"id is positive int?"}
+    ValidId -- "No" --> R400
+    ValidId -- "Not found" --> R404N["404 Nurse not found"]
+    ValidId -- "No changes (PUT)" --> R204["204 No Content"]
+    ValidId -- "Applied" --> R200
 ```
 
 ---
 
-## 4. Especificación de la API REST
+## 5. Testing, Postman E2E, CORS & CI/CD Pipelines
 
-### Endpoints Disponibles
+<sub><em>5. Pruebas unitarias PHPUnit, colección Postman/Newman y pipelines de GitHub Actions</em></sub>
 
-| Método | Ruta | Parámetros | Códigos HTTP | Descripción |
-|---|---|---|---|---|
-| `POST` | `/nurse` | Body JSON: `name`, `email`, `password` | `201`, `400`, `409`, `422`, `500` | Registra un nuevo enfermero/a en la base de datos con contraseña hasheada (Bcrypt). |
-| `GET` | `/nurse/index` | *Ninguno* | `200`, `500` | Devuelve el catálogo completo de enfermeros. |
-| `GET` | `/nurse/{id}` | Path: `{id}` (entero > 0) | `200`, `400`, `404`, `500` | Obtiene los detalles de un enfermero por su ID (excluyendo password). |
-| `GET` | `/nurse/name/{name}` | Path: `{name}` | `200`, `404` | Localiza un enfermero por su nombre (*case-insensitive*). |
-| `PUT` | `/nurse/{id}` | Path: `{id}`<br>Body JSON: `name`, `email`, `password` (opc.) | `200`, `204`, `400`, `404`, `409`, `422`, `500` | Actualiza los datos de un enfermero existente. Retorna `204` si no hay cambios. |
-| `DELETE` | `/nurse/{id}` | Path: `{id}` (entero > 0) | `200`, `400`, `404`, `409`, `500` | Elimina un enfermero por su ID verificando restricciones de integridad referencial. |
-| `POST` | `/nurse/login` | Body JSON: `username`, `password` | `200`, `400`, `401` | Inicia sesión verificando credenciales contra email o nombre. |
-
-### Pipelines de Integración Continua (GitHub Actions CI/CD)
-
-El repositorio incorpora 4 pipelines automatizados en `.github/workflows/` que se ejecutan en cada `push` y `pull_request` hacia `staging` y `main`:
-
-1. **`1-crud-phpunit.yml` (CRUD PHPUnit Tests)** [![PHPUnit](https://img.shields.io/badge/PHPUnit-11-378839?style=flat-square&logo=php&logoColor=white)](.github/workflows/1-crud-phpunit.yml)  
-   Ejecución automatizada de la suite de 59 pruebas unitarias y 139 aserciones con PHPUnit 11 en entorno PHP 8.2 con caché de dependencias. Evidencias en [`docs/ci/phpUnit/`](docs/ci/phpUnit).
-2. **`2-api-postman.yml` (API Postman Newman Tests)** [![Postman](https://img.shields.io/badge/Newman-E2E-FF6C37?style=flat-square&logo=postman&logoColor=white)](.github/workflows/2-api-postman.yml)  
-   Pruebas integrales End-to-End (E2E) mediante Newman en modo headless levantando un contenedor de servicio PostgreSQL 15, aplicando migraciones y probando el ciclo de vida CRUD completo. Evidencias en [`docs/ci/apiPostman/`](docs/ci/apiPostman).
-3. **`3-code-quality.yml` (Code Quality & PSR-12)** [![PSR-12](https://img.shields.io/badge/Code_Quality-PSR--12-4B0082?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/3-code-quality.yml)  
-   Chequeos estáticos de sintaxis (`php -l`), validación de configuración YAML (`lint:yaml`), análisis de contenedor (`lint:container`) y cumplimiento estricto del estándar PSR-12 con PHP-CS-Fixer. Evidencias en [`docs/ci/codeQuality/`](docs/ci/codeQuality).
-4. **`4-security-audit.yml` (Security Audit & Dependencies)** [![Security](https://img.shields.io/badge/Security-Composer_Audit-2088FF?style=flat-square&logo=dependabot&logoColor=white)](.github/workflows/4-security-audit.yml)  
-   Validación estricta de coherencia entre `composer.json` y `composer.lock`, auditoría de vulnerabilidades conocidas (`composer audit --locked`) y prevención de filtrado de credenciales en archivos `.env`. Evidencias en [`docs/ci/securityAudit/`](docs/ci/securityAudit).
-
-### Colección de Pruebas Postman
-
-El repositorio incluye una suite integral de Postman lista para importar con sus entornos y colecciones:
-* Colección central: [`docs/postman/nurse-api.postman_collection.json`](docs/postman/nurse-api.postman_collection.json)
-* Evidencias de ejecución organizadas por endpoint:
-  * [`docs/postman/createNurse`](docs/postman/createNurse): Evidencias de creación (`POST /nurse`).
-  * [`docs/postman/readAll`](docs/postman/readAll): Evidencias de listado general (`GET /nurse/index`).
-  * [`docs/postman/readById`](docs/postman/readById): Evidencias de consulta por ID (`GET /nurse/{id}`).
-  * [`docs/postman/readByName`](docs/postman/readByName): Evidencias de búsqueda por nombre (`GET /nurse/name/{name}`).
-  * [`docs/postman/update`](docs/postman/update): Evidencias de actualización (`PUT /nurse/{id}`).
-  * [`docs/postman/delete`](docs/postman/delete): Evidencias de eliminación (`DELETE /nurse/{id}`).
-  * [`docs/postman/login`](docs/postman/login): Evidencias de autenticación (`POST /nurse/login`).
-
----
-
-## 5. Modelo de Datos y Persistencia
-
-La aplicación implementa persistencia relacional completa a través de **Doctrine ORM** conectado a una base de datos **PostgreSQL** alojada en la nube ([Supabase](https://supabase.com/)), además de mantener un dataset local de respaldo en [`data/nurses.json`](data/nurses.json):
-
-* **Entidad `Nurse`:** Mapeada mediante atributos nativos de PHP 8.2+ ([`src/Entity/Nurse.php`](src/Entity/Nurse.php)) con los campos `id` (autoincremental), `name`, `email` (único) y `password` (hasheado criptográficamente).
-* **Repositorio `NurseRepository`:** Capa de abstracción de datos ([`src/Repository/NurseRepository.php`](src/Repository/NurseRepository.php)) para consultas desacopladas.
-* **Seguridad de contraseñas:** Las contraseñas de nuevos registros y actualizaciones son transformadas automáticamente mediante algoritmo seguro **Bcrypt** (`password_hash`), impidiendo el almacenamiento de texto plano en base de datos.
-
----
-
-## 6. Flujo de Trabajo en GitHub
-
-El equipo sigue una metodología estricta basada en ramas, issues, pipelines de CI/CD y revisiones de código mediante Pull Requests:
+Every `push` and `pull_request` towards `staging` or `main` must pass all **4 automated GitHub Actions pipelines** in [`.github/workflows/`](.github/workflows/):
 
 ```mermaid
-flowchart TD
-    subgraph S1["1. Planificacion y Desarrollo"]
-        direction TB
-        Issue["Issue en GitHub Projects (#54..#62)"]
-        Branch["Rama de Trabajo (feat/... o ci/...)"]
-        Commits["Commits Estructurados (usuario/Tipo: desc #issue)"]
-        Issue --> Branch
-        Branch --> Commits
-    end
-
-    subgraph S2["2. Pull Request y Pipelines de CI (GitHub Actions)"]
-        direction TB
-        PR["Pull Request hacia staging (Revision de Codigo)"]
-        CI1["1 - CRUD PHPUnit Tests"]
-        CI2["2 - API Postman Newman E2E (PostgreSQL)"]
-        CI3["3 - Code Quality y PSR-12"]
-        CI4["4 - Security Audit y Dependencias"]
-        Gate{"¿4 Workflows en Verde y Aprobado?"}
-
-        PR --> CI1
-        PR --> CI2
-        PR --> CI3
-        PR --> CI4
-        CI1 --> Gate
-        CI2 --> Gate
-        CI3 --> Gate
-        CI4 --> Gate
-    end
-
-    subgraph S3["3. Integracion y Entrega"]
-        direction TB
-        Staging["Rama staging (Integracion Continua)"]
-        Main["Rama main (Produccion / Release Estable)"]
-        Staging -->|Merge final con PR validado| Main
-    end
-
-    Commits --> PR
-    Gate -- Si --> Staging
-    Gate -- No --> Fix["Bloqueo de Merge (Correccion requerida)"]
-    Fix --> Commits
+flowchart LR
+    Issue["GitHub Issue"] --> Branch["Feature Branch<br>(from staging)"]
+    Branch --> PR["Pull Request -> staging"]
+    PR --> CI1["1 - PHPUnit<br>82 tests · 246 assertions"]
+    PR --> CI2["2 - Newman E2E<br>PostgreSQL 15 Container"]
+    PR --> CI3["3 - Code Quality<br>php -l · lint:yaml · PSR-12"]
+    PR --> CI4["4 - Security Audit<br>composer audit · .env check"]
+    CI1 & CI2 & CI3 & CI4 --> Gate{"All 4 Green?"}
+    Gate -- "Yes" --> Staging["staging"]
+    Staging --> Main["main (Stable Releases)"]
 ```
 
-* **Gestión y Liderazgo:** Ignacio Breñas ejerció el rol de **Project Manager**, encargándose de planificar las entregas, estructurar y crear las ramas de trabajo de cada desarrollador, repartir los issues en GitHub Projects y supervisar la integración continua asegurando la estabilidad y el correcto funcionamiento de todo el proyecto.
-* **Convención de commits:** `usuario/Tipo: descripción #issue` (ej. `ibrenas/Feat: implement delete nurse endpoint DELETE /nurse/{id} #57`).
-* **Tablero Kanban:** Gestión ágil mediante GitHub Projects (`Todo`, `In progress`, `Done`).
-* **Integración controlada:** Ramas individuales de feature -> `staging` mediante Pull Request con validación obligatoria de los 4 pipelines de CI -> `main` para versiones estables.
+| Pipeline | File | Verification Scope & Evidence |
+| :--- | :--- | :--- |
+| **1 - CRUD PHPUnit Tests** | [`1-crud-phpunit.yml`](.github/workflows/1-crud-phpunit.yml) | Runs **82 tests / 246 assertions** on PHP 8.2 (`tests/Controller/NurseControllerTest.php`, `tests/Cors/CorsHeadersTest.php`). Evidence: [`docs/ci/phpUnit/`](docs/ci/phpUnit/). |
+| **2 - API Postman Newman E2E** | [`2-api-postman.yml`](.github/workflows/2-api-postman.yml) | Spins up PostgreSQL 15 service container, executes Doctrine migrations, and runs full CRUD suite via [`nurse-api.postman_collection.json`](docs/postman/nurse-api.postman_collection.json). Evidence: [`docs/ci/apiPostman/`](docs/ci/apiPostman/) & [`docs/postman/`](docs/postman/). |
+| **3 - Code Quality & PSR-12** | [`3-code-quality.yml`](.github/workflows/3-code-quality.yml) | PHP lint (`php -l`), Symfony YAML & DI container lint, and strict `@PSR12` formatting (`php-cs-fixer --dry-run`). Evidence: [`docs/ci/codeQuality/`](docs/ci/codeQuality/). |
+| **4 - Security Audit** | [`4-security-audit.yml`](.github/workflows/4-security-audit.yml) | `composer validate --strict`, `composer audit --locked`, and `.env` credential leak prevention. Evidence: [`docs/ci/securityAudit/`](docs/ci/securityAudit/). |
 
 ---
 
-## 7. Instalación y Ejecución Rápida
+## 6. Quickstart, Migrations & cURL Verification Playbook
 
-### Requisitos Previos
-* **PHP >= 8.2** con extensiones (`pdo`, `pdo_pgsql`, `mbstring`, `json`, `ctype`, `intl`).
-* **Composer** (v2 o superior).
-* **Base de datos PostgreSQL** (local o en [Supabase](https://supabase.com/)).
-* *(Opcional)* **Symfony CLI**.
+<sub><em>6. Instrucciones de instalación rápida, migraciones y comprobación con cURL</em></sub>
 
-### Puesta en Marcha
+### Prerequisites
+
+<sub><em>Requisitos previos</em></sub>
+
+- **PHP `>= 8.2`** (`pdo`, `pdo_pgsql`, `mbstring`, `json`, `ctype`, `intl`)
+- **Composer `2.x`**
+- **PostgreSQL `15`** (local or [Supabase](https://supabase.com/))
+- *(Optional)* **Symfony CLI**
+
+### Local Setup & Quality Verification
+
+<sub><em>Puesta en marcha local y comandos obligatorios de verificación</em></sub>
 
 ```bash
-# 1. Clonar el repositorio
+# 1. Clone and install dependencies
 git clone https://github.com/Ignaciobrenas/Nurse-Simulator.git
 cd Nurse-Simulator
-
-# 2. Instalar dependencias del proyecto
 composer install
 
-# 3. Configurar entorno local (definir DATABASE_URL en .env o .env.local)
+# 2. Configure environment (set DATABASE_URL & CORS_ALLOW_ORIGIN in .env or .env.local)
 cp .env.example .env
 
-# 4. Ejecutar migraciones de base de datos
+# 3. Run Doctrine database migrations
 php bin/console doctrine:migrations:migrate --no-interaction
 
-# 5. Iniciar el servidor de desarrollo
-symfony server:start
-# O alternativamente con el servidor embebido de PHP:
-php -S localhost:8000 -t public
+# 4. Start local API server (http://127.0.0.1:8000)
+php -S 127.0.0.1:8000 -t public
+# or: symfony server:start --no-tls --port=8000
+
+# 5. Run full quality & test checks before any Pull Request
+php bin/console lint:yaml config/
+php bin/console lint:container
+vendor/bin/php-cs-fixer fix --dry-run --diff --using-cache=no
+php bin/phpunit
+composer validate --strict --no-check-publish
+composer audit --locked --no-interaction
 ```
 
-### Probar Endpoints con cURL
+### API cURL Verification Playbook
+
+<sub><em>Comandos cURL para verificar los 8 endpoints REST</em></sub>
 
 ```bash
-# 1. Registrar un nuevo enfermero (POST /nurse)
-curl -i -X POST http://localhost:8000/nurse \
+# 1. Register a nurse (POST /nurse -> 201 Created)
+curl -i -X POST http://127.0.0.1:8000/nurse \
   -H "Content-Type: application/json" \
-  -d '{"name": "Marta Garcia", "email": "marta.garcia@hospital.com", "password": "Password123"}'
+  -d '{"name":"Marta Garcia","email":"marta.garcia@hospital.com","password":"Password123"}'
 
-# 2. Listado completo de enfermeros (GET /nurse/index)
-curl -i http://localhost:8000/nurse/index
+# 2. List all nurses (GET /nurse/index -> 200 OK, no passwords)
+curl -i http://127.0.0.1:8000/nurse/index
 
-# 3. Obtener enfermero por ID (GET /nurse/{id})
-curl -i http://localhost:8000/nurse/1001
+# 3. Search nurses by partial name (GET /nurse/search?q= -> 200 OK)
+curl -i "http://127.0.0.1:8000/nurse/search?q=Garcia"
 
-# 4. Buscar enfermero por nombre (GET /nurse/name/{name})
-curl -i http://localhost:8000/nurse/name/Marta
+# 4. Fetch nurse by exact name (GET /nurse/name/{name} -> 200 OK)
+curl -i http://127.0.0.1:8000/nurse/name/Marta%20Garcia
 
-# 5. Actualizar enfermero (PUT /nurse/{id})
-curl -i -X PUT http://localhost:8000/nurse/1001 \
+# 5. Fetch nurse by ID (GET /nurse/{id} -> 200 OK)
+curl -i http://127.0.0.1:8000/nurse/1
+
+# 6. Update nurse (PUT /nurse/{id} -> 200 OK / 204 No Content)
+curl -i -X PUT http://127.0.0.1:8000/nurse/1 \
   -H "Content-Type: application/json" \
-  -d '{"name": "Marta G. Actualizada", "email": "marta.actualizada@hospital.com"}'
+  -d '{"name":"Marta G. Updated","email":"marta.updated@hospital.com"}'
 
-# 6. Eliminar enfermero (DELETE /nurse/{id})
-curl -i -X DELETE http://localhost:8000/nurse/1001
-
-# 7. Iniciar sesión (POST /nurse/login)
-curl -i -X POST http://localhost:8000/nurse/login \
+# 7. Authenticate nurse (POST /nurse/login -> 200 OK with public session data)
+curl -i -X POST http://127.0.0.1:8000/nurse/login \
   -H "Content-Type: application/json" \
-  -d '{"username": "marta.actualizada@hospital.com", "password": "Password123"}'
+  -d '{"username":"marta.updated@hospital.com","password":"Password123"}'
+
+# 8. Delete nurse (DELETE /nurse/{id} -> 200 OK)
+curl -i -X DELETE http://127.0.0.1:8000/nurse/1
 ```
 
 ---
 
-## 8. Estructura del Proyecto
+## 7. Repository Structure Map
 
-```
+<sub><em>7. Mapa de estructura del repositorio</em></sub>
+
+```text
 Nurse-Simulator/
 ├── .github/
-│   └── workflows/                  # Pipelines de CI/CD en GitHub Actions
-│       ├── 1-crud-phpunit.yml      # Pruebas unitarias automatizadas con PHPUnit
-│       ├── 2-api-postman.yml       # Pruebas E2E Newman con PostgreSQL runner
-│       ├── 3-code-quality.yml      # Linting sintáctico y chequeo PSR-12
-│       └── 4-security-audit.yml    # Auditoría Composer y seguridad de secretos
-├── bin/
-│   └── console                     # CLI de Symfony
-├── config/                         # Configuración de framework, paquetes y rutas
-│   ├── packages/
-│   ├── routes.yaml
-│   └── services.yaml
-├── data/
-│   └── nurses.json                 # Dataset JSON de prueba (1.000 enfermeros)
+│   ├── workflows/                      # 1-crud-phpunit, 2-api-postman, 3-code-quality, 4-security-audit
+│   └── pull_request_template.md        # Official Pull Request checklist
+├── bin/console                         # Symfony CLI entrypoint
+├── config/
+│   └── packages/nelmio_cors.yaml       # CORS headers for Angular frontend (#81)
+├── data/nurses.json                    # 1,000-nurse JSON backup fixture dataset
 ├── docs/
-│   ├── ci/                         # Evidencias gráficas de pipelines CI
-│   │   ├── apiPostman/             # Capturas de Newman E2E
-│   │   ├── codeQuality/            # Capturas de linting y PSR-12
-│   │   ├── phpUnit/                # Capturas de pruebas unitarias PHPUnit
-│   │   └── securityAudit/          # Capturas de auditoría de seguridad
-│   ├── general/
-│   │   ├── DOCUMENTACION_ES.md     # Memoria técnica completa en español
-│   │   ├── DOCUMENTATION_EN.md     # Complete technical documentation in English
-│   │   ├── Nurse-Simulator.docx    # Documento Word editable
-│   │   └── Nurse-Simulator_...pdf  # Documento PDF oficial de entrega
-│   └── postman/                    # Colección y evidencias de prueba API
-│       ├── createNurse/            # Capturas POST /nurse
-│       ├── delete/                 # Capturas DELETE /nurse/{id}
-│       ├── login/                  # Capturas POST /nurse/login
-│       ├── readAll/                # Capturas GET /nurse/index
-│       ├── readById/               # Capturas GET /nurse/{id}
-│       ├── readByName/             # Capturas GET /nurse/name/{name}
-│       ├── update/                 # Capturas PUT /nurse/{id}
-│       └── nurse-api.postman_collection.json
-├── public/
-│   └── index.php                   # Front Controller
+│   ├── assets/                         # Full 44-SVG official brand identity suite (#23)
+│   │   ├── nurse-logo{,-wordmark,-wordmark-dark,-stacked}.svg
+│   │   ├── favicon.svg, nurse-list.svg, nurse-silhouette.svg, user-avatar.svg
+│   │   ├── icons/                      # 30 custom Nurse Pokémon SVG icons
+│   │   └── illustrations/              # 6 scenic HTTP error & empty-state SVG illustrations
+│   ├── ci/                             # Green/Red CI evidences (phpUnit, apiPostman, codeQuality, securityAudit)
+│   ├── cors/                           # CORS preflight & cross-origin verification screenshots (#81)
+│   ├── general/                        # Bilingual reports (DOCUMENTACION_ES.md, DOCUMENTATION_EN.md) & PDFs
+│   └── postman/                        # Postman collection + endpoint screenshot suites
+├── migrations/                         # Doctrine PostgreSQL schema migrations
+├── public/index.php                    # Symfony Front Controller
 ├── src/
-│   ├── Controller/
-│   │   └── NurseController.php     # Controlador con todos los endpoints CRUD
-│   ├── Entity/
-│   │   └── Nurse.php               # Entidad Doctrine Nurse
-│   ├── Repository/
-│   │   └── NurseRepository.php     # Repositorio de persistencia en PostgreSQL
-│   └── Kernel.php                  # Kernel de la aplicación
+│   ├── Controller/NurseController.php  # 8 REST endpoints (CRUD + search + login)
+│   ├── Entity/Nurse.php                # Doctrine Nurse entity (id, name, email, password)
+│   ├── Repository/NurseRepository.php  # Custom lookup & partial search queries
+│   └── Kernel.php
 ├── tests/
-│   └── Controller/
-│       └── NurseControllerTest.php # Suite unificada de pruebas unitarias PHPUnit
-├── .env.example                    # Plantilla de variables de entorno
-├── composer.json                   # Dependencias y autoloading
-├── LICENSE                         # Licencia MIT
-└── README.md                       # Presentación visual del proyecto
+│   ├── Controller/NurseControllerTest.php
+│   └── Cors/CorsHeadersTest.php        # 82 tests, 246 assertions total
+├── .env.example                        # Safe environment variable template
+├── .php-cs-fixer.dist.php              # PSR-12 formatter configuration
+├── AGENTS.md                           # Shared multi-repo engineering & AI rules
+├── DESIGN.md                           # Brand identity & HTTP-to-visual mapping guide
+├── composer.json
+├── LICENSE
+└── README.md
 ```
 
 ---
 
 <div align="center">
-  <sub>Desarrollado con dedicación por el Grupo pr03 • STUCOM Pelai • DAW 2 (2026/27)</sub>
+  <img src="docs/assets/nurse-logo-wordmark.svg" alt="NurseSimulator Wordmark" width="220" /><br />
+  <sub><strong>Nurse Simulator Ecosystem</strong> · Developed by Ignacio Breñas, Christopher Roger Tito, Gorka Ramirez &amp; Zehao Yin · STUCOM Pelai (Barcelona) · DAW 2 (2026/27)</sub><br />
+  <sub><em>Ecosistema Nurse Simulator · Desarrollado por el equipo de 2º DAW · STUCOM Pelai (Barcelona) · Curso 2026/27</em></sub>
 </div>
