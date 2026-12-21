@@ -2,6 +2,8 @@ doctrine:
     dbal:
         url: '%env(resolve:DATABASE_URL)%'
         server_version: '15'
+        # Reuses one PDO connection per PHP worker: opening a new one to Supabase costs ~600 ms per request.
+        persistent: true
         profiling_collect_backtrace: '%kernel.debug%'
         use_savepoints: true
         schema_filter: ~^(?!auth\.|storage\.|realtime\.|graphql\.|vault\.|pg_).*~
