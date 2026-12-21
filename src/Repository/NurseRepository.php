@@ -47,6 +47,23 @@ class NurseRepository extends ServiceEntityRepository
     }
 
     /**
+     * Searches nurses by case-insensitive partial name match.
+     *
+     * @return Nurse[]
+     */
+    public function searchByName(string $query): array
+    {
+        $escaped = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], trim($query));
+
+        return $this->createQueryBuilder('n')
+            ->where("LOWER(n.name) LIKE LOWER(:pattern) ESCAPE '!'")
+            ->setParameter('pattern', '%' . $escaped . '%')
+            ->orderBy('n.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * Finds a nurse by email or name (case-insensitive) for login purposes.
      */
     public function findByUsername(string $username): ?Nurse

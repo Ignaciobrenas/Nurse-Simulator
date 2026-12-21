@@ -72,7 +72,6 @@ class Nurse implements JsonSerializable
             'id' => $this->id,
             'name' => $this->name,
             'email' => $this->email,
-            'password' => $this->password,
         ];
     }
 

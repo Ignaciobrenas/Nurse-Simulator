@@ -38,24 +38,50 @@ class NurseController extends AbstractController
         return $this->json($nurses);
     }
 
+    // Debe declararse antes de /nurse/{id} para que /nurse/search no sea capturado como {id}
+    #[Route('/nurse/search', name: 'nurse_search', methods: ['GET'])]
+    public function search(Request $request, NurseRepository $nurseRepository): JsonResponse
+    {
+        $rawQuery = $request->query->all()['q'] ?? '';
+        $query = is_string($rawQuery) ? trim($rawQuery) : '';
+
+        if ($query === '') {
+            return $this->json(
+                ['error' => 'Search query parameter "q" is required'],
+                Response::HTTP_BAD_REQUEST
+            );
+        }
+
+        try {
+            $nurses = $nurseRepository->searchByName($query);
+        } catch (DBALException | ORMException) {
+            return $this->json(['error' => 'Internal server error'], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+
+        return $this->json($nurses);
+    }
+
     #[Route('/nurse/login', name: 'nurse_login', methods: ['POST'])]
     public function login(Request $request, NurseRepository $nurseRepository): JsonResponse
     {
         $data = json_decode($request->getContent(), true);
-        $username = $data['username'] ?? null;
-        $password = $data['password'] ?? null;
+        $username = is_array($data) ? ($data['username'] ?? null) : null;
+        $password = is_array($data) ? ($data['password'] ?? null) : null;
 
-        if (!$username || !$password) {
-            return $this->json(['success' => false, 'message' => 'Username and password are required'], Response::HTTP_BAD_REQUEST);
+        if (!is_string($username) || trim($username) === '' || !is_string($password) || $password === '') {
+            return $this->json(
+                ['success' => false, 'message' => 'Username and password are required'],
+                Response::HTTP_BAD_REQUEST
+            );
         }
 
-        $nurse = $nurseRepository->findByUsername($username);
+        $nurse = $nurseRepository->findByUsername(trim($username));
 
         if ($nurse === null) {
             return $this->json(['success' => false], Response::HTTP_UNAUTHORIZED);
         }
 
-        $storedPassword = $nurse->getPassword();
+        $storedPassword = (string) $nurse->getPassword();
 
         // Soporta contraseñas hasheadas con password_hash() o en texto plano
         $passwordValid = password_verify($password, $storedPassword) || $storedPassword === $password;
@@ -64,7 +90,12 @@ class NurseController extends AbstractController
             return $this->json(['success' => false], Response::HTTP_UNAUTHORIZED);
         }
 
-        return $this->json(['success' => true]);
+        return $this->json([
+            'success' => true,
+            'id' => $nurse->getId(),
+            'name' => $nurse->getName(),
+            'email' => $nurse->getEmail(),
+        ]);
     }
 
 
